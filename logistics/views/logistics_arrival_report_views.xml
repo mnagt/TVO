@@ -11,6 +11,7 @@
                   action="action_open_lines" type="object">
                 <field name="requisition_id"/>
                 <field name="arrival_date" width="110px"/>
+                <field name="demurrage_date" width="110px" optional="show"/>
                 <field name="port_of_discharge_id" optional="hide"/>
                 <field name="destination_country_id" optional="hide"/>
                 <field name="product_id"/>
@@ -45,11 +46,14 @@
                 <filter name="state_antrepo"    string="Antrepo"    domain="[('state','=','antrepo')]"/>
                 <separator/>
                 <filter name="filter_arrival_date" string="Arriving Date" date="arrival_date"/>
+                <filter name="filter_demurrage_date" string="Demurrage Commencement Date" date="demurrage_date"/>
                 <group expand="0" string="Group By">
                     <filter name="group_requisition" string="Purchase Agreement"
                             context="{'group_by': 'requisition_id'}"/>
                     <filter name="group_arrival_date" string="Arriving Date"
                             context="{'group_by': 'arrival_date:day'}"/>
+                    <filter name="group_demurrage_date" string="Demurrage Commencement Date"
+                            context="{'group_by': 'demurrage_date:day'}"/>
                     <filter name="group_port_to" string="Port To"
                             context="{'group_by': 'port_of_discharge_id'}"/>
                     <filter name="group_dest_country" string="Destination Country"

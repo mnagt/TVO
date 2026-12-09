@@ -41,6 +41,7 @@
                         <group>
                             <field name="port_of_discharge_id"/>
                             <field name="arrival_date"/>
+                            <field name="free_time_pod"/>
                         </group>
                     </group>
                     <group>
@@ -102,6 +103,7 @@
                 <field name="port_of_discharge_id"/>
                 <field name="departure_date"/>
                 <field name="arrival_date"/>
+                <field name="free_time_pod" optional="hide"/>
             </list>
         </field>
     </record>

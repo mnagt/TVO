@@ -33,6 +33,10 @@ class LogisticsBillLading(models.Model):
     port_of_discharge_id = fields.Many2one('logistics.port', string='Port To', tracking=True)
     departure_date = fields.Date(string='Departure Date', tracking=True)
     arrival_date = fields.Date(string='Arriving Date', tracking=True)
+    free_time_pod = fields.Integer(
+        string='Free Time at POD', tracking=True,
+        help='Free days at the Port of Discharge; applies to all containers on this B/L.',
+    )
 
     docs_draft = fields.Boolean(string='Docs Draft', tracking=True)
     docs_original = fields.Boolean(string='Docs Original', tracking=True)

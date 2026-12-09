@@ -49,6 +49,7 @@ class LogisticsArrivalProductReport(models.Model):
 
     requisition_id = fields.Many2one('purchase.requisition', string='Purchase Agreement', readonly=True)
     arrival_date = fields.Date(string='Arriving Date', readonly=True)
+    demurrage_date = fields.Date(string='Demurrage Commencement Date', readonly=True)
     port_of_discharge_id = fields.Many2one('logistics.port', string='Port To', readonly=True)
     destination_country_id = fields.Many2one('res.country', string='Destination Country', readonly=True)
     product_id = fields.Many2one('product.product', string='Product', readonly=True)
@@ -64,7 +65,7 @@ class LogisticsArrivalProductReport(models.Model):
     company_id = fields.Many2one('res.company', string='Company', readonly=True)
 
     _dimensions = [
-        'requisition_id', 'arrival_date', 'port_of_discharge_id', 'destination_country_id',
+        'requisition_id', 'arrival_date', 'demurrage_date', 'port_of_discharge_id', 'destination_country_id',
         'product_id', 'parent_category_id', 'description_picking', 'state', 'child_state_id',
     ]
 
