@@ -70,6 +70,7 @@
                                 <group>
                                     <field name="departure_date" readonly="1"/>
                                     <field name="arrival_date" readonly="1"/>
+                                    <field name="demurrage_date"/>
                                 </group>
                             </group>
                             <group>
@@ -156,6 +157,7 @@
                 <field name="invoice_date" optional="hide"/>
                 <field name="readiness_date" optional="hide"/>
                 <field name="eeta_date" optional="hide"/>
+                <field name="demurrage_date" optional="hide"/>
                 <field name="port_exiting_date" optional="hide"/>
                 <field name="antrepo_arrival_date" optional="hide"/>
                 <!-- Post-Arrival (optional) -->

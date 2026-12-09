@@ -79,6 +79,15 @@ class LogisticsContainer(models.Model):
         string='Arriving Date',
         related='bill_lading_id.arrival_date', store=True,
     )
+    free_time_pod = fields.Integer(
+        string='Free Time at POD',
+        related='bill_lading_id.free_time_pod', store=True,
+    )
+    demurrage_date = fields.Date(
+        string='Demurrage Commencement Date',
+        compute='_compute_demurrage_date', store=True,
+        help='Arriving Date + Free Time at POD (days). Empty while there is no Arriving Date.',
+    )
     invoice_no = fields.Char(string='Invoice No.', tracking=True)
     invoice_date = fields.Date(string='Invoice Date', tracking=True)
     wh_arriving_date = fields.Date(string='WH Arriving Date', tracking=True)
@@ -402,6 +411,12 @@ class LogisticsContainer(models.Model):
         for rec in self:
             rec.eeta_date = rec.arrival_date or (
                 rec.readiness_date and rec.readiness_date + timedelta(days=75))
+
+    @api.depends('arrival_date', 'free_time_pod')
+    def _compute_demurrage_date(self):
+        for rec in self:
+            rec.demurrage_date = rec.arrival_date and (
+                rec.arrival_date + timedelta(days=rec.free_time_pod or 0))
 
     @api.depends('container_line_ids')
     def _compute_line_count(self):

@@ -182,6 +182,10 @@ class LogisticsContainerLine(models.Model):
         string='EETA',
         related='container_id.eeta_date', store=True,
     )
+    demurrage_date = fields.Date(
+        string='Demurrage Commencement Date',
+        related='container_id.demurrage_date', store=True,
+    )
     port_exiting_date = fields.Date(
         string='Port Exiting Date',
         related='container_id.port_exiting_date', store=True,
